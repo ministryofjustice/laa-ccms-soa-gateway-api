@@ -3,32 +3,32 @@ version: v1.25.1
 ignore:
       SNYK-UBUNTU2404-GLIBC-15804597:
         - '*':
-          reason: "temporary ignore while base image is updated"
-          expires: "2026-08-01T00:00:00Z"
+            reason: "temporary ignore while base image is updated"
+            expires: "2026-08-01T00:00:00Z"
       SNYK-UBUNTU2404-GLIBC-15804816:
         - '*':
-          reason: "temporary ignore while base image is updated"
-          expires: "2026-08-01T00:00:00Z"
+            reason: "temporary ignore while base image is updated"
+            expires: "2026-08-01T00:00:00Z"
       SNYK-UBUNTU2404-GLIBC-15884040:
         - '*':
-          reason: "temporary ignore while base image is updated"
-          expires: "2026-08-01T00:00:00Z"
+            reason: "temporary ignore while base image is updated"
+            expires: "2026-08-01T00:00:00Z"
       SNYK-UBUNTU2404-GLIBC-16338129:
         - '*':
-          reason: "temporary ignore while base image is updated"
-          expires: "2026-08-01T00:00:00Z"
+            reason: "temporary ignore while base image is updated"
+            expires: "2026-08-01T00:00:00Z"
       SNYK-UBUNTU2404-GLIBC-16338217:
         - '*':
-          reason: "temporary ignore while base image is updated"
-          expires: "2026-08-01T00:00:00Z"
+            reason: "temporary ignore while base image is updated"
+            expires: "2026-08-01T00:00:00Z"
       SNYK-JAVA-CHQOSLOGBACK-17675439:
         - '*':
-          reason: "temporary ignore while base image is updated"
-          expires: "2026-08-01T00:00:00Z"
+            reason: "temporary ignore while base image is updated"
+            expires: "2026-08-01T00:00:00Z"
       SNYK-JAVA-COMFASTERXMLJACKSONCORE-17457695:
         - '*':
-          reason: "temporary ignore while base image is updated"
-          expires: "2026-08-01T00:00:00Z"
+            reason: "temporary ignore while base image is updated"
+            expires: "2026-08-01T00:00:00Z"
       SNYK-UBUNTU2404-ZLIB-19530295:
         - '*':
             reason: "OS package vulnerability in the Paketo buildpacks base image; not controllable from this repo (no builder/base-image pin available in this repo or laa-ccms-common-workflows). Accepted as risk pending a fix upstream."
