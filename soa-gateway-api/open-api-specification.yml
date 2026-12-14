@@ -636,6 +636,10 @@ components:
       type: http
       scheme: bearer
       bearerFormat: JWT
+    CaabProviderId:
+      type: apiKey
+      in: header
+      name: 'Caab-Provider-Id'
   parameters:
     maxRecords:
       in: query
@@ -1878,3 +1882,4 @@ components:
 
 security:
   - BearerAuth: []
+    CaabProviderId: []
