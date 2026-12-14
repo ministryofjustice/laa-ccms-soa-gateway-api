@@ -117,17 +117,23 @@ class ProviderScopeFilterTest {
         .contains("\"status\":400")
         .doesNotContain(invalidValue.trim().isEmpty() ? "SENTINEL" : invalidValue);
     verify(eventLogger)
-        .inputRejected(eq("GET"), eq("/contract-details"), any(ProviderScopeException.class));
+        .inputRejected(
+            eq("GET"), eq("[provider-scope rejection]"), any(ProviderScopeException.class));
   }
 
   @Test
-  void missingOrDuplicateHeadersReturnBadRequest() throws Exception {
-    ProviderScopeFilter filter = new ProviderScopeFilter();
+  void missingOrDuplicateHeadersReturnBadRequestWithoutLoggingPathIdentifiers() throws Exception {
+    SecurityEventLogger eventLogger = mock(SecurityEventLogger.class);
+    ProviderScopeFilter filter = new ProviderScopeFilter(eventLogger);
 
-    MockHttpServletRequest missingRequest = new MockHttpServletRequest("POST", "/clients");
+    MockHttpServletRequest missingRequest =
+        new MockHttpServletRequest("POST", "/clients/AB123456C");
     MockHttpServletResponse missingResponse = new MockHttpServletResponse();
     filter.doFilter(missingRequest, missingResponse, (req, res) -> {});
     assertThat(missingResponse.getStatus()).isEqualTo(400);
+    verify(eventLogger)
+        .inputRejected(
+            eq("POST"), eq("[provider-scope rejection]"), any(ProviderScopeException.class));
 
     MockHttpServletRequest duplicateRequest = new MockHttpServletRequest("POST", "/clients");
     duplicateRequest.addHeader(ProviderContext.HEADER_NAME, "100");

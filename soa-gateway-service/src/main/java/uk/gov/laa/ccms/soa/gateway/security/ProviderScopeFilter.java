@@ -27,6 +27,7 @@ public class ProviderScopeFilter extends OncePerRequestFilter {
       "{\"status\":400,\"error\":\"Bad Request\",\"error_message\":\""
           + ProviderContext.MISSING_OR_INVALID_HEADER_MESSAGE
           + "\"}";
+  private static final String REJECTION_LOG_ROUTE = "[provider-scope rejection]";
 
   private final SecurityEventLogger securityEventLogger;
 
@@ -61,7 +62,7 @@ public class ProviderScopeFilter extends OncePerRequestFilter {
       validatedProviderId = extractProviderId(request);
     } catch (final ProviderScopeException ex) {
       if (securityEventLogger != null) {
-        securityEventLogger.inputRejected(request.getMethod(), resolveApplicationPath(request), ex);
+        securityEventLogger.inputRejected(request.getMethod(), REJECTION_LOG_ROUTE, ex);
       }
       response.setStatus(HttpStatus.BAD_REQUEST.value());
       response.setContentType(MediaType.APPLICATION_JSON_VALUE);
