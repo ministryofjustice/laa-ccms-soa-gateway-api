@@ -17,6 +17,10 @@ configurations.configureEach {
             details.useVersion '1.86'
             details.because 'Remediate Bouncy Castle container findings; keep provider, PKIX and utility modules aligned'
         }
+        if (details.requested.group == 'org.glassfish.jaxb') {
+            details.useVersion '4.0.10'
+            details.because 'Remediate SNYK-JAVA-ORGGLASSFISHJAXB-20883142; keep JAXB modules aligned'
+        }
         if (details.requested.group == 'com.fasterxml.jackson.core' && details.requested.name in ['jackson-core', 'jackson-databind']) {
             details.useVersion '2.22.4'
             details.because 'Temporary override to remediate vulnerability'
