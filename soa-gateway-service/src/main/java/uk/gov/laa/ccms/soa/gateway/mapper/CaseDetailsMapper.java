@@ -92,6 +92,8 @@ public interface CaseDetailsMapper {
   String APP_TYPE_EMERGENCY_DEVOLVED_POWERS = "DP";
   String APP_TYPE_SUBSTANTIVE_DEVOLVED_POWERS = "SUBDP";
 
+  String CASE_UPDATE_TYPE_OUTCOME = "Outcome";
+
   @Mapping(target = "caseDetails", source = ".")
   CaseAdd toCaseAdd(final CaseDetail caseDetail);
 
@@ -189,6 +191,23 @@ public interface CaseDetailsMapper {
     }
 
     updateApplicationDetails.setDevolvedPowersDate(result);
+  }
+
+  /**
+   * An Outcome update carries its proceeding outcomes in {@code Outcomes} only. As in the legacy
+   * PUI, application details must not also send them as proceedings, which EBS would otherwise
+   * process as proceeding amendments.
+   *
+   * @param updateApplicationDetails the updated application details to map to
+   * @param caseUpdateType the case update type
+   */
+  @AfterMapping
+  default void removeOutcomeProceedings(
+      @MappingTarget UpdateApplicationDetails updateApplicationDetails,
+      @Context String caseUpdateType) {
+    if (CASE_UPDATE_TYPE_OUTCOME.equals(caseUpdateType)) {
+      updateApplicationDetails.setProceedings(null);
+    }
   }
 
   /**

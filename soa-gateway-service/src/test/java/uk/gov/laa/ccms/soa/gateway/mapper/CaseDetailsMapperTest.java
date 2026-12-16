@@ -1745,6 +1745,40 @@ public class CaseDetailsMapperTest {
         result.getRecordHistory().getDateLastUpdated().getTimezone());
   }
 
+  @Test
+  public void testToCaseUpdateRqOutcomeSendsProceedingsOnlyAsOutcomes() {
+    CaseUpdateRQ result = caseDetailsMapper.toCaseUpdateRq(buildOutcomeCaseDetail(), "Outcome");
+
+    assertNull(result.getApplicationDetails().getProceedings());
+    assertEquals(1, result.getOutcomes().getOutcome().size());
+    assertEquals("PC1", result.getOutcomes().getOutcome().getFirst().getProceedingCaseID());
+    assertEquals(
+        "RESULT", result.getOutcomes().getOutcome().getFirst().getOutcomeDetails().getResult());
+  }
+
+  @Test
+  public void testToCaseUpdateRqOtherTypesKeepApplicationProceedings() {
+    CaseUpdateRQ result =
+        caseDetailsMapper.toCaseUpdateRq(buildOutcomeCaseDetail(), "MeansAssessment");
+
+    assertEquals(1, result.getApplicationDetails().getProceedings().getProceeding().size());
+  }
+
+  private CaseDetail buildOutcomeCaseDetail() {
+    return new CaseDetail()
+        .caseReferenceNumber("CASE1")
+        .availableFunctions(List.of())
+        .applicationDetails(
+            new SubmittedApplicationDetails()
+                .meansAssessmentAmended(false)
+                .meritsAssessmentAmended(false)
+                .proceedings(
+                    List.of(
+                        new ProceedingDetail()
+                            .proceedingCaseId("PC1")
+                            .outcome(new OutcomeDetail().result("RESULT")))));
+  }
+
   private CaseDetail buildCaseDetail() {
     BaseClient baseClient = buildBaseClient();
 
