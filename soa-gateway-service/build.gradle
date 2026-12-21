@@ -29,11 +29,6 @@ configurations.configureEach {
             details.useVersion '2.23'
             details.because 'Temporary override to remediate vulnerability'
         }
-        if (details.requested.group == 'ch.qos.logback'
-                && details.requested.name in ['logback-classic', 'logback-core']) {
-            details.useVersion '1.6.5'
-            details.because 'Remediate SNYK-JAVA-CHQOSLOGBACK-20824362; keep Logback modules aligned'
-        }
         if (details.requested.group == 'tools.jackson.core') {
             details.useVersion '3.3.1'
             details.because 'Temporary override to remediate vulnerability'
