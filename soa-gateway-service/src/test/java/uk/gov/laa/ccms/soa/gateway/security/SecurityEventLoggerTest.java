@@ -1,6 +1,8 @@
 package uk.gov.laa.ccms.soa.gateway.security;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
 
 import ch.qos.logback.classic.Level;
 import ch.qos.logback.classic.Logger;
@@ -11,6 +13,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.slf4j.LoggerFactory;
 import org.springframework.web.multipart.MaxUploadSizeExceededException;
+import uk.gov.laa.springboot.oauth2.SecurityEventRecorder;
 
 class SecurityEventLoggerTest {
 
@@ -51,5 +54,16 @@ class SecurityEventLoggerTest {
         .findFirst()
         .orElseThrow()
         .value;
+  }
+
+  @Test
+  void countsEachRejectionFromZero() {
+    SecurityEventRecorder recorder = mock(SecurityEventRecorder.class);
+    SecurityEventLogger counting = new SecurityEventLogger(recorder);
+    verify(recorder).register("INPUT_REJECTED", "DENIED");
+
+    counting.inputRejected("GET", "/cases", new IllegalArgumentException("bad"));
+
+    verify(recorder).record("INPUT_REJECTED", "DENIED");
   }
 }
