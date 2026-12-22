@@ -82,14 +82,14 @@ dependencies {
     testImplementation 'org.springframework.boot:spring-boot-starter-oauth2-resource-server'
 
     //Enable Swagger UI
-    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.1'
+    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:3.3.0'
 
     //Required for pagination
     implementation 'org.springframework.data:spring-data-commons'
 
     // For mock Contract Details only
     // Prefer standalone version, see: https://github.com/wiremock/wiremock/issues/1760
-    implementation 'org.wiremock:wiremock-standalone:3.13.2'
+    implementation 'org.wiremock:wiremock-standalone:3.13.3'
 
     // Exclude guava from spring-ws-security
     implementation('org.springframework.ws:spring-ws-security') {
